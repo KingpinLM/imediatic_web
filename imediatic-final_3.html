@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iMEDIATIC — Beyond Media. Marketing as a System.</title>
+<meta name="description" content="iMEDIATIC is a full-service media agency that builds marketing systems, not campaigns. Powered by the Powerhouse™ methodology and the KOMPAS™ AI Operating System.">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  :root {
+    --magenta: #FF1A6B;
+    --magenta-glow: #FF3D85;
+    --magenta-deep: #C70054;
+    --cream: #F5EBD6;
+    --paper: #FAFAF8;
+    --ink: #0A0A0C;
+    --ink-2: #131316;
+    --ink-3: #1C1C20;
+    --grey-900: #1A1A1D;
+    --grey-700: #3A3A3F;
+    --grey-500: #6E6E76;
+    --grey-400: #9A9AA0;
+    --grey-300: #D8D8DC;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  @supports (font-variation-settings: normal) {
+    body { font-family: 'Inter var', system-ui, sans-serif; font-feature-settings: 'cv11', 'ss01'; }
+  }
+
+  ::selection { background: var(--magenta); color: var(--paper); }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+  .container-narrow {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ============================================
+     LOGO
+     ============================================ */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .logo-mark {
+    width: 11px;
+    height: 44px;
+    background: currentColor;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    top: 19%;
+    left: 37.5%;
+    width: 25%;
+    height: 62%;
+    background: var(--magenta);
+    box-shadow: 0 0 12px rgba(255, 26, 107, 0.5);
+  }
+  .logo-text {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================
+     NAV
+     ============================================ */
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 0;
+    background: rgba(10, 10, 12, 0.7);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s ease;
+  }
+  nav.top.scrolled {
+    padding: 16px 0;
+    border-bottom-color: rgba(245, 235, 214, 0.08);
+    background: rgba(10, 10, 12, 0.85);
+  }
+  nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  nav .logo-mark { width: 8px; height: 32px; }
+  nav .logo-text { font-size: 12px; }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245, 235, 214, 0.7);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--paper); }
+  .nav-links a:not(.nav-cta)::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: var(--magenta);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:not(.nav-cta):hover::after { width: 100%; }
+
+  .nav-cta {
+    background: transparent;
+    color: var(--paper) !important;
+    padding: 12px 22px;
+    border: 1px solid rgba(245, 235, 214, 0.25);
+    border-radius: 999px;
+    font-weight: 600 !important;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+  }
+  .nav-cta:hover {
+    background: var(--magenta);
+    border-color: var(--magenta);
+    box-shadow: 0 0 30px rgba(255, 26, 107, 0.4);
+  }
+
+  /* ============================================
+     HERO — dark, elegant, animated
+     ============================================ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 160px 0 80px;
+    background: var(--ink);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hero-bg::before,
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.5;
+  }
+  .hero-bg::before {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--magenta) 0%, transparent 60%);
+    top: -200px;
+    right: -100px;
+    animation: floatA 20s ease-in-out infinite;
+  }
+  .hero-bg::after {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--magenta-deep) 0%, transparent 60%);
+    bottom: -100px;
+    left: -100px;
+    animation: floatB 25s ease-in-out infinite;
+  }
+  @keyframes floatA {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-50px, 80px) scale(1.1); }
+    66% { transform: translate(80px, -40px) scale(0.95); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(80px, -60px) scale(1.05); }
+    66% { transform: translate(-40px, 60px) scale(1.1); }
+  }
+
+  .hero-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245, 235, 214, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 235, 214, 0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 1;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245, 235, 214, 0.7);
+    margin-bottom: 56px;
+    padding: 8px 18px;
+    border: 1px solid rgba(245, 235, 214, 0.15);
+    border-radius: 999px;
+    background: rgba(245, 235, 214, 0.03);
+    backdrop-filter: blur(8px);
+  }
+  .hero-eyebrow .pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--magenta);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--magenta);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+
+  .hero h1 {
+    font-weight: 200;
+    font-size: clamp(56px, 9vw, 168px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    margin-bottom: 64px;
+    max-width: 1200px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    font-weight: 200;
+    background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-glow) 50%, var(--cream) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease-in-out infinite;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .hero-sub {
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(245, 235, 214, 0.75);
+    max-width: 580px;
+  }
+  .hero-cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-large { padding: 24px 40px; font-size: 16px; }
+
+  .btn-magenta {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .btn-magenta:hover {
+    background: var(--magenta-glow);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(255, 26, 107, 0.4);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid rgba(245, 235, 214, 0.25);
+  }
+  .btn-ghost:hover {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .btn .arrow {
+    transition: transform 0.3s ease;
+    font-size: 1.3em;
+    line-height: 0.5;
+  }
+  .btn:hover .arrow { transform: translateX(6px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245, 235, 214, 0.5);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--magenta));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.3); }
+  }
+
+  /* ============================================
+     SECTION SHARED
+     ============================================ */
+  section { padding: 180px 0; position: relative; }
+
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 32px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--magenta);
+  }
+
+  .section-title {
+    font-weight: 200;
+    font-size: clamp(48px, 6.5vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin-bottom: 40px;
+    max-width: 1100px;
+  }
+  .section-title em {
+    font-style: normal;
+    font-weight: 200;
+    background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-glow) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-intro {
+    font-size: 20px;
+    color: rgba(245, 235, 214, 0.65);
+    max-width: 720px;
+    line-height: 1.5;
+    font-weight: 300;
+    margin-bottom: 96px;
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal-stagger.visible > * { opacity: 1; transform: translateY(0); }
+  .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+  .reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+  .reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.2s; }
+  .reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.3s; }
+  .reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.4s; }
+  .reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.5s; }
+
+  /* ============================================
+     PROBLEM / TRAPS
+     ============================================ */
+  .problem { background: var(--ink); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(245, 235, 214, 0.1);
+  }
+  .problem-card {
+    padding: 56px 40px 56px 0;
+    border-bottom: 1px solid rgba(245, 235, 214, 0.1);
+    border-right: 1px solid rgba(245, 235, 214, 0.1);
+    position: relative;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+  .problem-card:nth-child(3n) { border-right: none; padding-right: 0; }
+  .problem-card:nth-child(3n+1) { padding-left: 0; }
+  .problem-card:nth-child(3n+2) { padding-left: 40px; padding-right: 40px; }
+  .problem-card::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 0;
+    height: 2px;
+    background: var(--magenta);
+    transition: width 0.5s ease;
+  }
+  .problem-card:hover::after { width: 100%; }
+  .problem-card:hover .problem-title { color: var(--magenta); }
+
+  .problem-num {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--magenta);
+    margin-bottom: 28px;
+  }
+  .problem-title {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    letter-spacing: -0.015em;
+    color: var(--paper);
+    transition: color 0.3s ease;
+  }
+  .problem-desc {
+    font-size: 15px;
+    color: rgba(245, 235, 214, 0.6);
+    line-height: 1.65;
+  }
+
+  /* ============================================
+     SOLUTION
+     ============================================ */
+  .solution {
+    background: var(--ink-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .solution::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+  }
+
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 80px;
+  }
+  .layer {
+    background: linear-gradient(180deg, rgba(255, 26, 107, 0.04) 0%, rgba(245, 235, 214, 0.02) 100%);
+    border: 1px solid rgba(245, 235, 214, 0.08);
+    padding: 48px 40px;
+    border-radius: 8px;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .layer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255, 26, 107, 0.15), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .layer:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 26, 107, 0.3);
+    box-shadow: 0 24px 60px rgba(255, 26, 107, 0.15);
+  }
+  .layer:hover::before { opacity: 1; }
+
+  .layer-num {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: rgba(245, 235, 214, 0.4);
+  }
+  .layer-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--magenta);
+    border: 1px solid var(--magenta);
+    padding: 6px 12px;
+    margin-bottom: 32px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .layer-title {
+    font-size: 38px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+  }
+  .layer-tm {
+    font-size: 0.45em;
+    vertical-align: super;
+    opacity: 0.5;
+    color: var(--magenta);
+  }
+  .layer-desc {
+    font-size: 15px;
+    color: rgba(245, 235, 214, 0.65);
+    line-height: 1.65;
+  }
+
+  /* ============================================
+     SERVICES
+     ============================================ */
+  .services { background: var(--ink); }
+
+  .services-list {
+    border-top: 1px solid rgba(245, 235, 214, 0.1);
+  }
+  .service-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.5fr 220px;
+    gap: 48px;
+    padding: 48px 0;
+    border-bottom: 1px solid rgba(245, 235, 214, 0.1);
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: default;
+    position: relative;
+  }
+  .service-row::before {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0; bottom: 0;
+    width: 4px;
+    background: var(--magenta);
+    transition: left 0.4s ease;
+  }
+  .service-row:hover {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .service-row:hover::before { left: 0; }
+  .service-row:hover .service-name { color: var(--magenta); }
+
+  .service-num {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--magenta);
+    letter-spacing: 0.15em;
+  }
+  .service-name {
+    font-size: 36px;
+    font-weight: 200;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--paper);
+    transition: color 0.4s ease;
+  }
+  .service-desc {
+    font-size: 15px;
+    color: rgba(245, 235, 214, 0.6);
+    line-height: 1.6;
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245, 235, 214, 0.7);
+    border: 1px solid rgba(245, 235, 214, 0.15);
+    padding: 5px 11px;
+    border-radius: 999px;
+    transition: all 0.3s;
+  }
+  .service-row:hover .tag {
+    border-color: rgba(255, 26, 107, 0.3);
+    color: var(--paper);
+  }
+
+  /* ============================================
+     METRICS
+     ============================================ */
+  .metrics {
+    background: var(--ink-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .metrics::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -200px;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 26, 107, 0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 80px;
+    border-top: 1px solid rgba(245, 235, 214, 0.12);
+    border-bottom: 1px solid rgba(245, 235, 214, 0.12);
+    position: relative;
+    z-index: 1;
+  }
+  .metric {
+    padding: 64px 32px 64px 0;
+    border-right: 1px solid rgba(245, 235, 214, 0.12);
+    position: relative;
+  }
+  .metric:nth-child(4n+1) { padding-left: 0; }
+  .metric:nth-child(4n+2),
+  .metric:nth-child(4n+3) { padding-left: 32px; }
+  .metric:last-child { border-right: none; }
+
+  .metric-value {
+    font-size: clamp(64px, 8.5vw, 128px);
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--paper);
+    margin-bottom: 28px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--magenta) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .metric-label {
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(245, 235, 214, 0.6);
+    max-width: 240px;
+  }
+
+  /* ============================================
+     APPROACH (replaces case study) — manifesto-style block
+     ============================================ */
+  .approach { background: var(--ink); padding: 200px 0; }
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 96px;
+    align-items: center;
+  }
+  .approach-visual {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(135deg, var(--ink-3) 0%, var(--magenta-deep) 100%);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(245, 235, 214, 0.08);
+  }
+  .approach-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 26, 107, 0.4), transparent 60%);
+    pointer-events: none;
+  }
+  .approach-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245, 235, 214, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 235, 214, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .approach-mark {
+    width: 80px;
+    height: 320px;
+    background: var(--ink);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+  }
+  .approach-mark::after {
+    content: '';
+    position: absolute;
+    top: 19%;
+    left: 37.5%;
+    width: 25%;
+    height: 62%;
+    background: var(--cream);
+    box-shadow: 0 0 24px rgba(245, 235, 214, 0.3);
+  }
+  .approach-visual-label {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: rgba(245, 235, 214, 0.85);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .approach-content .section-eyebrow { margin-bottom: 24px; }
+  .approach-laws {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 56px;
+  }
+  .law {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(245, 235, 214, 0.1);
+    transition: padding 0.3s ease;
+  }
+  .law:last-child {
+    border-bottom: 1px solid rgba(245, 235, 214, 0.1);
+  }
+  .law:hover { padding-left: 16px; }
+  .law:hover .law-num { color: var(--magenta-glow); }
+
+  .law-num {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--magenta);
+    letter-spacing: 0.15em;
+    transition: color 0.3s ease;
+  }
+  .law-title {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--paper);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .law-desc {
+    font-size: 14px;
+    color: rgba(245, 235, 214, 0.55);
+    line-height: 1.6;
+  }
+
+  /* ============================================
+     FINAL CTA
+     ============================================ */
+  .final-cta {
+    background: var(--ink-2);
+    color: var(--paper);
+    padding: 220px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px;
+    height: 1000px;
+    background: radial-gradient(circle, rgba(255, 26, 107, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .final-cta::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+  }
+  .final-cta .container { position: relative; z-index: 1; }
+  .final-cta h2 {
+    font-weight: 200;
+    font-size: clamp(56px, 9vw, 144px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 48px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--paper);
+  }
+  .final-cta h2 em {
+    font-style: normal;
+    font-weight: 200;
+    background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-glow) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .final-cta p {
+    font-size: 21px;
+    color: rgba(245, 235, 214, 0.7);
+    max-width: 640px;
+    margin: 0 auto 56px;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ============================================
+     FOOTER — minimal
+     ============================================ */
+  footer {
+    background: var(--ink);
+    color: rgba(245, 235, 214, 0.5);
+    padding: 96px 0 32px;
+    border-top: 1px solid rgba(245, 235, 214, 0.08);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 96px;
+    align-items: start;
+  }
+  .footer-brand .logo-text { color: var(--paper); }
+  .footer-brand .logo-mark { color: var(--cream); }
+  .footer-tagline {
+    margin-top: 32px;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 360px;
+    color: rgba(245, 235, 214, 0.45);
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    color: rgba(245, 235, 214, 0.55);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--magenta); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(245, 235, 214, 0.08);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: rgba(245, 235, 214, 0.4);
+  }
+  .footer-bottom strong {
+    color: rgba(245, 235, 214, 0.7);
+    font-weight: 500;
+  }
+
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  @media (max-width: 1024px) {
+    .container, .container-narrow { padding: 0 32px; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 48px; }
+    .layers { grid-template-columns: 1fr; }
+    .problem-grid, .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .approach-grid { grid-template-columns: 1fr; gap: 64px; }
+    .service-row { grid-template-columns: 60px 1fr; gap: 24px; }
+    .service-row > .service-desc, .service-row > .service-tags { grid-column: 2; }
+    .service-tags { justify-content: flex-start; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav .nav-links li:not(:last-child) { display: none; }
+    .container, .container-narrow { padding: 0 24px; }
+    section { padding: 96px 0; }
+    .hero { padding-top: 120px; min-height: auto; }
+    .problem-grid, .metrics-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 48px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .problem-card, .metric { padding-left: 0 !important; padding-right: 0 !important; border-right: none !important; }
+    .approach { padding: 96px 0; }
+    .final-cta { padding: 120px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top" id="topNav">
+  <div class="container">
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      <span class="logo-text">iMEDIATIC</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#solution">How we work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+
+  <div class="container hero-content">
+    <div class="hero-eyebrow">
+      <span class="pulse-dot"></span>
+      Full-service media agency · Prague · CZ/SK/EU
+    </div>
+    <h1>Beyond media.<br>Marketing as <em>a system</em>, not a list of campaigns.</h1>
+
+    <div class="hero-bottom">
+      <p class="hero-sub">iMEDIATIC pairs a proprietary AI platform — KOMPAS™ — with a codified methodology — Powerhouse™. We diagnose before we execute. Less activity, more impact.</p>
+      <div class="hero-cta-block">
+        <a href="#contact" class="btn btn-magenta btn-large">Let's talk <span class="arrow">→</span></a>
+        <a href="#problem" class="btn btn-ghost">See how we think</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container-narrow">
+    <div class="reveal">
+      <div class="section-eyebrow">Market diagnosis</div>
+      <h2 class="section-title">Marketing didn't get dumber. <em>It got fragmented.</em></h2>
+      <p class="section-intro">Nine interpretive traps quietly eat marketing returns. Here are the three most common — and the reason adding budget or another channel rarely fixes them.</p>
+    </div>
+
+    <div class="problem-grid reveal-stagger">
+      <div class="problem-card">
+        <div class="problem-num">TRAP 01</div>
+        <h3 class="problem-title">Brand measured by activation metrics</h3>
+        <p class="problem-desc">You judge success by short-term sales lifts and last-touch attribution. But brand works through memory structures — it accumulates over time, shifts probability, not transactions.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">TRAP 02</div>
+        <h3 class="problem-title">Creative blamed for media failure</h3>
+        <p class="problem-desc">Cost-efficiency chasing buys cheap reach, short time-in-view, poor attention conditions. It's not a creative problem — it's an attention delivery problem.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">TRAP 03</div>
+        <h3 class="problem-title">Brand stacked on broken performance</h3>
+        <p class="problem-desc">Performance works, so let's add brand. But brand layered on a broken funnel just multiplies the leak. Audit the bottom of the funnel first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="container-narrow">
+    <div class="reveal">
+      <div class="section-eyebrow">The answer</div>
+      <h2 class="section-title">Three layers. <em>One system.</em></h2>
+      <p class="section-intro">We don't deliver campaigns. We deliver diagnosis, design and execution as one connected system. None of these layers makes sense on its own. Together, they are iMEDIATIC.</p>
+    </div>
+
+    <div class="layers reveal-stagger">
+      <div class="layer">
+        <div class="layer-num">01 / 03</div>
+        <span class="layer-tag">Methodology</span>
+        <h3 class="layer-title">Powerhouse<span class="layer-tm">™</span></h3>
+        <p class="layer-desc">A six-part framework for end-to-end growth. Three Master Laws of Systemic Marketing: meaning precedes amplification, systems must be diagnosed before optimised, impact depends on attention — not activity.</p>
+      </div>
+      <div class="layer">
+        <div class="layer-num">02 / 03</div>
+        <span class="layer-tag">Tool</span>
+        <h3 class="layer-title">KOMPAS<span class="layer-tm">™</span></h3>
+        <p class="layer-desc">Our proprietary Competitive Growth Operating System. A Map → Gap → Mix workflow built on Czech and Slovak market data. Every recommendation comes with competitor proof.</p>
+      </div>
+      <div class="layer">
+        <div class="layer-num">03 / 03</div>
+        <span class="layer-tag">Execution</span>
+        <h3 class="layer-title">Full-service team</h3>
+        <p class="layer-desc">Strategy, creative, media (TV, OOH, digital, performance), social, PR, measurement. One agency, one methodology, one system. No handoffs between four vendors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container-narrow">
+    <div class="reveal">
+      <div class="section-eyebrow">What we deliver</div>
+      <h2 class="section-title">Six disciplines. <em>One logic.</em></h2>
+      <p class="section-intro">From brand codification to effect measurement. Every service feeds the Powerhouse methodology and runs through KOMPAS diagnostics.</p>
+    </div>
+
+    <div class="services-list reveal-stagger">
+      <div class="service-row">
+        <div class="service-num">01</div>
+        <div class="service-name">Brand &amp;<br>Meaning</div>
+        <div class="service-desc">Brand DNA codification, positioning statement, messaging architecture. You can't amplify what isn't defined.</div>
+        <div class="service-tags">
+          <span class="tag">Strategy</span>
+          <span class="tag">Positioning</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">02</div>
+        <div class="service-name">Creative<br>Production</div>
+        <div class="service-desc">Distinctive assets, creative concepts, TV, print and digital production. Creativity as expression of a codified brand — not blind exploration.</div>
+        <div class="service-tags">
+          <span class="tag">Concept</span>
+          <span class="tag">Production</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">03</div>
+        <div class="service-name">Media &amp;<br>Attention</div>
+        <div class="service-desc">TV, OOH, digital, programmatic. Planning built on attention quality, not CPM logic. Reach plus frequency plus time scalability.</div>
+        <div class="service-tags">
+          <span class="tag">TV</span>
+          <span class="tag">OOH</span>
+          <span class="tag">ATL/BTL</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">04</div>
+        <div class="service-name">Performance<br>Marketing</div>
+        <div class="service-desc">Google Ads, Meta, programmatic, SEO. Demand capture with JTBD segmentation and a structured experiment backlog.</div>
+        <div class="service-tags">
+          <span class="tag">Paid Search</span>
+          <span class="tag">Paid Social</span>
+          <span class="tag">SEO</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">05</div>
+        <div class="service-name">Social &amp;<br>Content</div>
+        <div class="service-desc">Organic and paid social across platforms, content strategy, influencer collaborations. Pillars, formats, cadence — anchored in the brand system.</div>
+        <div class="service-tags">
+          <span class="tag">Organic</span>
+          <span class="tag">Paid Social</span>
+          <span class="tag">Content</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">06</div>
+        <div class="service-name">Measurement<br>&amp; Memory</div>
+        <div class="service-desc">KPI framework, brand health tracking, MMM, attribution. We measure memory accumulation — not just immediate conversions.</div>
+        <div class="service-tags">
+          <span class="tag">MMM</span>
+          <span class="tag">Brand Health</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics">
+  <div class="container-narrow">
+    <div class="reveal">
+      <div class="section-eyebrow">What the system delivers</div>
+      <h2 class="section-title">Less activity.<br><em>More impact.</em></h2>
+    </div>
+
+    <div class="metrics-grid reveal-stagger">
+      <div class="metric">
+        <div class="metric-value">−60%</div>
+        <p class="metric-label">channel reduction targeted in the first 90 days of every engagement</p>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+22%</div>
+        <p class="metric-label">reach uplift expected after rebalancing toward attention-quality media</p>
+      </div>
+      <div class="metric">
+        <div class="metric-value">8w</div>
+        <p class="metric-label">from diagnosis to first measurable outcome</p>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3×</div>
+        <p class="metric-label">faster strategic decisions with competitor proof on every action</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH (replaces case study) -->
+<section class="approach">
+  <div class="container-narrow">
+    <div class="approach-grid reveal">
+      <div class="approach-visual">
+        <div class="approach-mark"></div>
+        <div class="approach-visual-label">Three Master Laws</div>
+      </div>
+      <div class="approach-content">
+        <div class="section-eyebrow">Our principles</div>
+        <h2 class="section-title">The three laws <em>we never break.</em></h2>
+        <p class="section-intro">Every strategy, every channel decision, every creative brief is checked against these three laws. They are the spine of the Powerhouse methodology.</p>
+
+        <div class="approach-laws">
+          <div class="law">
+            <div class="law-num">LAW 01</div>
+            <div>
+              <h3 class="law-title">Meaning precedes amplification</h3>
+              <p class="law-desc">You cannot amplify what is not clearly defined. Media does not create meaning — it amplifies it. Pause spend until the brand is codified.</p>
+            </div>
+          </div>
+          <div class="law">
+            <div class="law-num">LAW 02</div>
+            <div>
+              <h3 class="law-title">Systems must be diagnosed before optimised</h3>
+              <p class="law-desc">You cannot fix what you do not understand as a system. Optimisation without diagnosis is guesswork. Isolate variables before you judge.</p>
+            </div>
+          </div>
+          <div class="law">
+            <div class="law-num">LAW 03</div>
+            <div>
+              <h3 class="law-title">Impact depends on attention, time and scale</h3>
+              <p class="law-desc">More activity does not guarantee more impact. Brands are built by accumulated attention, not accumulated impressions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <h2>Let's find where your marketing <em>is leaking value.</em></h2>
+      <p>30 minutes. No sales pitch. Either we identify a layer of the system we can fix — or we point you to a partner who can do it better.</p>
+      <a href="mailto:hello@imediatic.com" class="btn btn-magenta btn-large">Let's talk <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark"></span>
+          <span class="logo-text">iMEDIATIC</span>
+        </a>
+        <p class="footer-tagline">Full-service media agency built on the Powerhouse™ methodology and the KOMPAS™ AI Operating System.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#solution">How we work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:hello@imediatic.com">hello@imediatic.com</a></li>
+          <li>Prague, Czech Republic</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 iMEDIATIC · <strong>Proud member of Addvery group</strong></span>
+      <span>v1.0</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('topNav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -80px 0px'
+  });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+  // Hero parallax
+  const hero = document.querySelector('.hero');
+  const heroBg = document.querySelector('.hero-bg');
+  if (hero && heroBg) {
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroBg.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+    });
+    hero.addEventListener('mouseleave', () => {
+      heroBg.style.transform = 'translate(0, 0)';
+    });
+  }
+</script>
+
+</body>
+</html>
