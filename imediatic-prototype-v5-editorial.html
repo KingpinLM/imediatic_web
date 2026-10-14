@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iMEDIATIC — Beyond Media. Marketing as a System.</title>
+<meta name="description" content="iMEDIATIC sits above the classic agency model. A senior core team, the KOMPAS™ analytical platform, and specialists brought in exactly when the work needs them. We diagnose before we execute.">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --magenta: #FF1A6B;
+    --magenta-deep: #C70054;
+    --cream: #F5EBD6;
+    --paper: #FAFAF8;
+    --ink: #0E0E10;
+    --soft: #3A3A3F;
+    --faint: #8A8A90;
+    --line: #DEDEE2;
+
+    --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  @supports (font-variation-settings: normal) {
+    body { font-family: 'Inter var', 'Helvetica Neue', Arial, sans-serif; }
+  }
+  ::selection { background: var(--magenta); color: var(--paper); }
+
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+
+  /* ===== mono label system (from the KOMPAS report language) ===== */
+  .mono { font-family: var(--mono); }
+  .lab {
+    font-family: var(--mono); font-weight: 700;
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--magenta-deep);
+  }
+  .chip {
+    display: inline-block; font-family: var(--mono); font-weight: 700;
+    font-size: 10px; letter-spacing: 0.12em;
+    border: 1px solid var(--ink); padding: 3px 9px; border-radius: 3px;
+    color: var(--ink); text-transform: uppercase; background: transparent;
+  }
+  .chip.m { border-color: var(--magenta); color: var(--magenta-deep); }
+  .chip.f { border-color: var(--line); color: var(--faint); }
+
+  /* ===== logo ===== */
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .logo-mark { width: 12px; height: 44px; background: var(--ink); position: relative; flex-shrink: 0; }
+  .logo-mark::after {
+    content: ''; position: absolute; top: 19%; left: 37.5%;
+    width: 25%; height: 62%; background: var(--magenta);
+  }
+  .logo-text { font-weight: 600; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; }
+
+  /* ===== nav ===== */
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,248,0.85);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--ink); text-decoration: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 0; border-bottom: 2px solid transparent;
+    transition: border-color 0.2s var(--ease);
+  }
+  .nav-links a:hover { border-bottom-color: var(--magenta); }
+  .nav-cta {
+    border: 1.5px solid var(--ink); border-radius: 0;
+    padding: 9px 18px !important;
+    transition: all 0.25s var(--ease);
+  }
+  .nav-cta:hover { background: var(--magenta); border-color: var(--magenta) !important; color: #fff; }
+
+  /* ===== hero ===== */
+  .hero { padding: 170px 0 0; }
+  h1.display {
+    font-weight: 800;
+    font-size: clamp(64px, 12.5vw, 220px);
+    line-height: 0.88; letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+  h1.display .accent { color: var(--magenta); }
+  .hero-row {
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px; align-items: end;
+    margin-top: 48px; padding-bottom: 72px;
+  }
+  .hero-sub {
+    font-size: 22px; line-height: 1.5; font-weight: 350;
+    color: var(--soft); max-width: 560px;
+  }
+  .hero-sub b { font-weight: 600; color: var(--ink); }
+  .hero-actions { display: flex; gap: 16px; justify-content: flex-end; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 34px; text-decoration: none; cursor: pointer;
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1.5px solid var(--ink); color: var(--ink); background: transparent;
+    transition: all 0.25s var(--ease);
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { box-shadow: 4px 4px 0 var(--magenta); }
+  .btn.mag { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+  .btn.mag:hover { box-shadow: 4px 4px 0 var(--ink); }
+
+
+  /* ===== section scaffolding ===== */
+  section.block { padding: 110px 0; border-bottom: 1px solid var(--line); }
+  .sec-head {
+    display: grid; grid-template-columns: 180px 1fr; gap: 40px;
+    margin-bottom: 64px; align-items: start;
+  }
+  .sec-no {
+    font-family: var(--mono); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.2em; color: var(--magenta-deep);
+    border-top: 3px solid var(--magenta); padding-top: 14px;
+  }
+  h2.sec-title {
+    font-weight: 800; font-size: clamp(40px, 5.6vw, 92px);
+    line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase;
+    max-width: 16ch;
+  }
+  h2.sec-title .accent { color: var(--magenta); }
+  .sec-intro { margin-top: 24px; font-size: 19px; font-weight: 350; color: var(--soft); max-width: 640px; line-height: 1.6; }
+
+  /* ===== traps ===== */
+  .traps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid var(--ink); }
+  .trap {
+    padding: 36px 32px 44px 0; border-right: 1px solid var(--line);
+    transition: background 0.25s var(--ease);
+  }
+  .trap:last-child { border-right: none; }
+  .trap:hover { background: rgba(255,26,107,0.035); }
+  .trap + .trap { padding-left: 32px; }
+  .trap .no { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: var(--magenta-deep); }
+  .trap h3 { margin: 18px 0 14px; font-size: 25px; font-weight: 650; line-height: 1.2; letter-spacing: -0.015em; }
+  .trap p { color: var(--soft); font-size: 16px; line-height: 1.6; }
+
+  /* ===== how we work ===== */
+  .steps { border-top: 1.5px solid var(--ink); }
+  .step {
+    display: grid; grid-template-columns: 180px 1fr 1.2fr auto;
+    gap: 40px; align-items: start;
+    padding: 44px 0; border-bottom: 1px solid var(--line);
+    transition: background 0.25s var(--ease);
+  }
+  .step:hover { background: rgba(255,26,107,0.03); }
+  .step .no { font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--magenta); line-height: 1.1; }
+  .step h3 { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.12; }
+  .step p { color: var(--soft); font-size: 16.5px; line-height: 1.6; }
+  .step .tagcol { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .quote-band {
+    margin-top: 56px; background: var(--ink); color: var(--paper);
+    padding: 40px 48px; display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap;
+  }
+  .quote-band .q { font-size: clamp(22px, 2.6vw, 34px); font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  .quote-band .q b { font-weight: 700; color: var(--magenta); }
+  .quote-band .src { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: rgba(250,250,248,0.5); text-transform: uppercase; }
+
+  /* ===== services ===== */
+  .svc-list { border-top: 1.5px solid var(--ink); }
+  .svc {
+    display: grid; grid-template-columns: 90px 1fr 1.4fr auto;
+    gap: 36px; align-items: center;
+    padding: 30px 0; border-bottom: 1px solid var(--line);
+    transition: all 0.25s var(--ease);
+  }
+  .svc:hover { background: var(--cream); padding-left: 16px; }
+  .svc .no { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--magenta-deep); }
+  .svc h3 { font-size: 27px; font-weight: 650; letter-spacing: -0.02em; }
+  .svc p { color: var(--soft); font-size: 15.5px; line-height: 1.55; }
+  .svc .tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+  /* ===== proof / evidence ===== */
+  .ev-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1.5px solid var(--ink); background: var(--paper); }
+  .ev-cell { padding: 40px 34px 44px; border-right: 1px solid var(--line); position: relative; }
+  .ev-cell:last-child { border-right: none; }
+  .ev-cell .chiprow { margin-bottom: 22px; }
+  .ev-cell .num {
+    font-weight: 800; font-size: clamp(52px, 5.2vw, 84px);
+    letter-spacing: -0.04em; line-height: 1; color: var(--ink); white-space: nowrap;
+  }
+  .ev-cell:hover .num { color: var(--magenta); }
+  .ev-cell .cap { margin-top: 16px; font-size: 14px; color: var(--soft); line-height: 1.5; }
+  .ev-note { margin-top: 20px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--faint); text-transform: uppercase; }
+
+  /* ===== people ===== */
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border-top: 1.5px solid var(--ink); padding-top: 56px; max-width: 1100px; }
+  .person { display: flex; gap: 32px; align-items: flex-start; }
+  .person-photo {
+    width: 148px; height: 148px; flex-shrink: 0; object-fit: cover;
+    border-radius: 0; filter: grayscale(100%); background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--paper); font-weight: 300; font-size: 40px;
+    transition: filter 0.3s var(--ease);
+  }
+  .person:hover .person-photo { filter: grayscale(0%); }
+  .person h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .person .role { font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--magenta-deep); margin: 8px 0 16px; }
+  .person p { font-size: 15.5px; line-height: 1.6; color: var(--soft); }
+  .person a.li {
+    display: inline-block; margin-top: 16px;
+    font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--ink); text-decoration: none; text-transform: uppercase;
+    border-bottom: 2px solid var(--magenta); padding-bottom: 3px;
+  }
+  .person a.li:hover { color: var(--magenta-deep); }
+  .group-note { margin-top: 56px; font-size: 15px; color: var(--faint); }
+  .group-note b { color: var(--ink); font-weight: 600; }
+
+  /* ===== careers ===== */
+  .jobs { border-top: 1.5px solid var(--ink); }
+  .job {
+    display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 36px; align-items: center;
+    padding: 38px 0; border-bottom: 1px solid var(--line);
+    transition: all 0.25s var(--ease);
+  }
+  .job:hover { background: var(--cream); padding-left: 16px; }
+  .job h3 { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; }
+  .job p { color: var(--soft); font-size: 15.5px; }
+
+  /* ===== contact (dark inverse) ===== */
+  section.dark {
+    background: var(--ink); color: var(--paper);
+    padding: 130px 0; border-bottom: none;
+  }
+  section.dark .sec-no { color: var(--magenta); border-top-color: var(--magenta); }
+  section.dark .sec-intro { color: rgba(250,250,248,0.65); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  form.contact { display: flex; flex-direction: column; gap: 18px; }
+  form.contact label {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,250,248,0.5);
+    margin-bottom: -10px;
+  }
+  form.contact input, form.contact textarea {
+    background: transparent; border: none; border-bottom: 1.5px solid rgba(250,250,248,0.25);
+    padding: 12px 2px; color: var(--paper); font-family: inherit; font-size: 17px;
+    transition: border-color 0.2s var(--ease); border-radius: 0;
+  }
+  form.contact input:focus, form.contact textarea:focus { outline: none; border-bottom-color: var(--magenta); }
+  form.contact textarea { min-height: 96px; resize: vertical; }
+  form.contact .btn { align-self: flex-start; margin-top: 16px; border-color: var(--paper); color: var(--paper); }
+  form.contact .btn:hover { box-shadow: 4px 4px 0 var(--magenta); }
+  .form-note { margin-top: 20px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: rgba(250,250,248,0.4); text-transform: uppercase; }
+
+  /* ===== footer ===== */
+  footer { background: var(--ink); color: var(--paper); padding: 0 0 48px; }
+  .foot-rule { border-top: 1px solid rgba(250,250,248,0.12); margin-bottom: 48px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 64px; margin-bottom: 64px; }
+  footer .logo-mark { background: var(--cream); }
+  footer .footer-brand p { color: rgba(250,250,248,0.55); margin-top: 20px; max-width: 400px; font-size: 15px; line-height: 1.6; }
+  .footer-col h4 { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--magenta); margin-bottom: 20px; }
+  .footer-col a { display: block; color: rgba(250,250,248,0.7); text-decoration: none; padding: 5px 0; font-size: 15px; }
+  .footer-col a:hover { color: var(--magenta); }
+  .footer-bottom {
+    padding-top: 28px; border-top: 1px solid rgba(250,250,248,0.12);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+    color: rgba(250,250,248,0.4); text-transform: uppercase;
+  }
+  .footer-bottom .mag { color: var(--magenta); }
+
+  /* ===== reveal ===== */
+  .reveal { opacity: 0; transform: translateY(20px); transition: all 0.7s var(--ease); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* ===== responsive ===== */
+  @media (max-width: 1100px) {
+    .traps { grid-template-columns: 1fr; }
+    .trap { border-right: none; border-bottom: 1px solid var(--line); padding-left: 0 !important; }
+    .step { grid-template-columns: 56px 1fr; }
+    .step .tagcol { display: none; }
+    .step p { grid-column: 2; }
+    .svc { grid-template-columns: 56px 1fr; align-items: start; }
+    .svc .tags { display: none; }
+    .svc p { grid-column: 2; }
+    .ev-grid { grid-template-columns: 1fr 1fr; }
+    .ev-cell { border-bottom: 1px solid var(--line); }
+    .people { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 16px; }
+    .hero-row { grid-template-columns: 1fr; }
+    .hero-actions { justify-content: flex-start; }
+    .sec-head { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 22px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    section.block { padding: 72px 0; }
+    .hero { padding-top: 130px; }
+    .person { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <div class="logo-mark"></div>
+      <div class="logo-text">iMEDIATIC</div>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How we work</a>
+      <a href="#services">Services</a>
+      <a href="#people">People</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact" class="nav-cta">Let's talk</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="display reveal">Beyond<br>media<span class="accent">.</span></h1>
+    <div class="hero-row">
+      <p class="hero-sub reveal"><b>Marketing as a system, not a list of campaigns.</b> iMEDIATIC sits above the classic agency model. A senior core team, our KOMPAS™ analytical platform, and specialists brought in exactly when the work needs them. We diagnose before we execute.</p>
+      <div class="hero-actions reveal">
+        <a href="#contact" class="btn mag">Let's talk</a>
+        <a href="#how" class="btn">How we work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="diagnosis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no reveal">01 / DIAGNOSIS</div>
+      <div>
+        <h2 class="sec-title reveal">Marketing didn't get dumber. <span class="accent">It got fragmented.</span></h2>
+        <p class="sec-intro reveal">Nine interpretive traps quietly eat marketing returns. Here are the three most common, and the reason adding budget or another channel rarely fixes them.</p>
+      </div>
+    </div>
+    <div class="traps">
+      <div class="trap reveal">
+        <div class="no">TRAP 01</div>
+        <h3>Brand measured by activation metrics</h3>
+        <p>You judge success by short-term sales lifts and last-touch attribution. But brand works through memory structures: it accumulates over time and shifts probability, not transactions.</p>
+      </div>
+      <div class="trap reveal">
+        <div class="no">TRAP 02</div>
+        <h3>Creative blamed for media failure</h3>
+        <p>Cost-efficiency chasing buys cheap reach, short time-in-view, poor attention conditions. It is not a creative problem. It is an attention delivery problem.</p>
+      </div>
+      <div class="trap reveal">
+        <div class="no">TRAP 03</div>
+        <h3>Brand stacked on broken performance</h3>
+        <p>Performance works, so let's add brand. But brand layered on a broken funnel just multiplies the leak. Audit the bottom of the funnel first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no reveal">02 / HOW WE WORK</div>
+      <div>
+        <h2 class="sec-title reveal">Start small. Prove it. <span class="accent">Hand it over.</span></h2>
+        <p class="sec-intro reveal">We do not sell retainers or media volume. An engagement starts with a diagnosis, proves itself on a first measurable result, and ends with your team able to carry the system.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="no">01</div>
+        <div>
+          <h3>Health Check</h3>
+        </div>
+        <p>Two to three weeks inside your marketing. We check whether people, suppliers, media mix, customer journey and data work together, and we name what does not. The findings are yours: act on them with us or without us.</p>
+        <div class="tagcol"><span class="chip f">2 TO 3 WEEKS</span><span class="chip f">FIXED PRICE</span></div>
+      </div>
+      <div class="step reveal">
+        <div class="no">02</div>
+        <div>
+          <h3>KOMPAS™</h3>
+        </div>
+        <p>Our analytical platform, built on the Growthprint method: map what the fastest growing companies in your market have in common, subtract what everyone else does too, and build the plan from what remains. MAP, GAP, MIX. Every claim carries a confidence label and a source.</p>
+        <div class="tagcol"><span class="chip m">GROWTHPRINT</span><span class="chip f">MAP · GAP · MIX</span></div>
+      </div>
+      <div class="step reveal">
+        <div class="no">03</div>
+        <div>
+          <h3>Delivery</h3>
+        </div>
+        <p>No bench waiting to be billed. For execution we assemble the team the project needs: our people, specialists from across the Addvery Group, and AI agents for the repetitive work. When the system runs, we hand it over.</p>
+        <div class="tagcol"><span class="chip f">FLEXIBLE TEAM</span><span class="chip f">HANDOVER</span></div>
+      </div>
+    </div>
+    <div class="quote-band reveal">
+      <div class="q">"We do not invent growth. <b>We find it with those who already grow.</b>"</div>
+      <div class="src">The principle behind KOMPAS™</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no reveal">03 / WHAT WE DELIVER</div>
+      <div>
+        <h2 class="sec-title reveal">Six disciplines. <span class="accent">One logic.</span></h2>
+        <p class="sec-intro reveal">From brand codification to effect measurement. Six disciplines, one shared logic, every one of them grounded in KOMPAS diagnostics.</p>
+      </div>
+    </div>
+    <div class="svc-list">
+      <div class="svc reveal">
+        <div class="no">01</div>
+        <h3>Brand &amp; Meaning</h3>
+        <p>Brand DNA codification, positioning statement, messaging architecture. You can't amplify what isn't defined.</p>
+        <div class="tags"><span class="chip f">Strategy</span><span class="chip f">Positioning</span></div>
+      </div>
+      <div class="svc reveal">
+        <div class="no">02</div>
+        <h3>Creative Production</h3>
+        <p>Distinctive assets, creative concepts, TV, print and digital production. Creativity as expression of a codified brand, not blind exploration.</p>
+        <div class="tags"><span class="chip f">Concept</span><span class="chip f">Production</span></div>
+      </div>
+      <div class="svc reveal">
+        <div class="no">03</div>
+        <h3>Media &amp; Attention</h3>
+        <p>TV, OOH, digital, programmatic. Planning built on attention quality, not CPM logic. Reach plus frequency plus time scalability.</p>
+        <div class="tags"><span class="chip f">TV</span><span class="chip f">OOH</span><span class="chip f">ATL/BTL</span></div>
+      </div>
+      <div class="svc reveal">
+        <div class="no">04</div>
+        <h3>Performance Marketing</h3>
+        <p>Google Ads, Meta, programmatic, SEO. Demand capture with JTBD segmentation and a structured experiment backlog.</p>
+        <div class="tags"><span class="chip f">Paid Search</span><span class="chip f">Paid Social</span><span class="chip f">SEO</span></div>
+      </div>
+      <div class="svc reveal">
+        <div class="no">05</div>
+        <h3>Social &amp; Content</h3>
+        <p>Organic and paid social across platforms, content strategy, influencer collaborations. Pillars, formats, cadence, anchored in the brand system.</p>
+        <div class="tags"><span class="chip f">Organic</span><span class="chip f">Content</span></div>
+      </div>
+      <div class="svc reveal">
+        <div class="no">06</div>
+        <h3>Measurement &amp; Memory</h3>
+        <p>KPI framework, brand health tracking, MMM, attribution. We measure memory accumulation, not just immediate conversions.</p>
+        <div class="tags"><span class="chip f">MMM</span><span class="chip f">Brand Health</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block ev" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no reveal">04 / EVIDENCE</div>
+      <div>
+        <h2 class="sec-title reveal">Less activity. <span class="accent">More impact.</span></h2>
+        <p class="sec-intro reveal">Numbers from our own reports, labelled the same way we label them for clients.</p>
+      </div>
+    </div>
+    <div class="ev-grid reveal">
+      <div class="ev-cell">
+        <div class="chiprow"><span class="chip">MEASURED</span></div>
+        <div class="num">1,004</div>
+        <div class="cap">sources behind a single KOMPAS strategy</div>
+      </div>
+      <div class="ev-cell">
+        <div class="chiprow"><span class="chip">MEASURED</span></div>
+        <div class="num">187</div>
+        <div class="cap">data gaps openly declared in the same report</div>
+      </div>
+      <div class="ev-cell">
+        <div class="chiprow"><span class="chip m">OUR RULE</span></div>
+        <div class="num">0</div>
+        <div class="cap">numbers without a confidence label</div>
+      </div>
+      <div class="ev-cell">
+        <div class="chiprow"><span class="chip m">OUR RULE</span></div>
+        <div class="num">2 to 3</div>
+        <div class="cap">weeks from kick-off to Health Check findings</div>
+      </div>
+    </div>
+    <div class="ev-note reveal">This is how every claim in a KOMPAS report is tagged. Including the inconvenient ones.</div>
+  </div>
+</section>
+
+<section class="block" id="people">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no reveal">05 / PEOPLE</div>
+      <div>
+        <h2 class="sec-title reveal">Who is <span class="accent">behind it</span></h2>
+      </div>
+    </div>
+    <div class="people">
+      <div class="person reveal">
+        <!-- PHOTO_LUKAS -->
+        <div class="person-photo" aria-label="Lukáš Marek">LM</div>
+        <div>
+          <h3>Lukáš Marek</h3>
+          <div class="role">CEO</div>
+          <p>Co-founder of the Addvery consulting group. Four years at Zonky as sales director, responsible for sales and performance marketing. Background in digital sales, performance and UX.</p>
+          <a class="li" href="https://www.linkedin.com/in/mareklukas/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="person reveal">
+        <!-- PHOTO_JAKUB -->
+        <div class="person-photo" aria-label="Jakub Strýček">JS</div>
+        <div>
+          <h3>Jakub Strýček</h3>
+          <div class="role">Chief Marketing Officer</div>
+          <p>Former CMO of TV Nova. Two decades in brand building, media and creative leadership. Leads strategy and the KOMPAS method.</p>
+          <a class="li" href="https://www.linkedin.com/in/jakub-strycek/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <p class="group-note reveal">iMEDIATIC is a proud member of the <b>Addvery Group</b>.</p>
+  </div>
+</section>
+
+<section class="block" id="careers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no reveal">06 / CAREERS</div>
+      <div>
+        <h2 class="sec-title reveal">We are <span class="accent">hiring</span></h2>
+      </div>
+    </div>
+    <div class="jobs">
+      <div class="job reveal">
+        <h3>SEO Analyst</h3>
+        <p>Own organic visibility across our clients' markets, from technical audits to content that actually ranks.</p>
+        <a href="mailto:lukas.marek@imediatic.com?subject=SEO%20Analyst" class="btn">Write to us</a>
+      </div>
+      <div class="job reveal">
+        <h3>Performance Marketing Manager</h3>
+        <p>Run performance across client projects, from account audits to campaigns you set up with your own hands.</p>
+        <a href="mailto:lukas.marek@imediatic.com?subject=Performance%20Marketing%20Manager" class="btn">Write to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no reveal">07 / DISCOVERY CALL</div>
+      <div>
+        <h2 class="sec-title reveal">Let's find where your marketing <span class="accent">is leaking value.</span></h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <p class="sec-intro reveal" style="margin-top:0">30 minutes. No sales pitch. Either we identify a layer of the system we can fix, or we point you to a partner who can do it better.</p>
+      <form class="contact reveal" id="contactForm">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name">
+        <label for="f-company">Company</label>
+        <input id="f-company" name="company" type="text" autocomplete="organization">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email">
+        <label for="f-msg">What's on your mind</label>
+        <textarea id="f-msg" name="message"></textarea>
+        <button type="submit" class="btn">Send message</button>
+        <p class="form-note">Goes directly to lukas.marek@imediatic.com · usually answered within 24h</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-rule"></div>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-mark"></div>
+          <div class="logo-text" style="color:var(--paper)">iMEDIATIC</div>
+        </a>
+        <p>A senior marketing consultancy and agency built around the KOMPAS™ analytical platform. We diagnose before we execute. Prague · Proud member of Addvery Group.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#how">How we work</a>
+        <a href="#services">Services</a>
+        <a href="#people">People</a>
+        <a href="#careers">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:lukas.marek@imediatic.com">lukas.marek@imediatic.com</a>
+        <a href="#contact">Book a call</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 iMEDIATIC · All rights reserved</div>
+      <div class="mag">Proud member of Addvery Group</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Form mailto handoff
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const body = encodeURIComponent(
+      `Name: ${f.name.value}\nCompany: ${f.company.value}\nEmail: ${f.email.value}\n\n${f.message.value}`
+    );
+    window.location.href = `mailto:lukas.marek@imediatic.com?subject=${encodeURIComponent('Discovery call · ' + (f.company.value || f.name.value))}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
